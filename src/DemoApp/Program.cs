@@ -35,6 +35,7 @@ if (rowCount == 0)
     await connection.ExecuteAsync(
         "INSERT INTO demo_items (message) VALUES (@Message)",
         new { Message = "Hello from .NET 10 + PostgreSQL!" });
+
     Console.WriteLine("Demo row inserted.");
 }
 else
