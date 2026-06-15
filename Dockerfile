@@ -15,6 +15,10 @@ RUN dotnet publish DemoApp/DemoApp.csproj \
 
 # ── Stage 2: runtime image ─────────────────────────────────────────────────────
 FROM mcr.microsoft.com/dotnet/runtime:10.0 AS final
+
+# Change to non-root user
+USER app
+
 WORKDIR /app
 
 COPY --from=build /app/publish .

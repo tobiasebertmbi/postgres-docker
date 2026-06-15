@@ -2,6 +2,8 @@ using Dapper;
 using Microsoft.Extensions.Configuration;
 using Npgsql;
 
+Console.WriteLine($"Running as user {Environment.UserName}");
+
 var config = new ConfigurationBuilder()
     .SetBasePath(AppContext.BaseDirectory)
     .AddJsonFile("appsettings.json", optional: false, reloadOnChange: false)
